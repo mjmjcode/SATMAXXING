@@ -47,7 +47,7 @@ body{
     linear-gradient(90deg,var(--grid2) 1px,transparent 1px);
   background-size:24px 24px,24px 24px,120px 120px,120px 120px;
 }
-.wrap{max-width:920px;margin:0 auto;padding:0 20px}
+.wrap{max-width:1280px;margin:0 auto;padding:0 24px}
 :focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 sup,sub{font-size:.7em;line-height:0}
 i{font-style:italic}
@@ -84,7 +84,7 @@ h2{font-size:1.1rem;font-weight:800;margin:28px 0 10px;letter-spacing:-.01em}
 .btn.small{padding:6px 12px;font-size:.92rem}
 
 /* setup */
-.tiles{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
 .tile{position:relative;text-align:left;display:grid;gap:3px;font:inherit;color:var(--ink);background:var(--card);border:2px solid var(--line);border-radius:6px;padding:14px 16px 14px 20px;cursor:pointer}
 .tile:hover{border-color:var(--ink);background:var(--muted)}
 .tile[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 8px 0 0 var(--hi)}
@@ -216,6 +216,8 @@ details.rev[open] summary::after{content:"\2212"}
 .bob{animation:tk-bob 2.4s ease-in-out infinite alternate}
 @keyframes tk-bob{from{transform:translateY(-4px)}to{transform:translateY(6px)}}
 .shark{display:block;max-width:none;filter:drop-shadow(0 0 var(--glow,4px) #2CEBFF) drop-shadow(0 0 calc(var(--glow,4px) * 2.5) rgba(44,235,255,.55))}
+.shark.ult{filter:drop-shadow(0 0 6px #FFFFFF) drop-shadow(0 0 16px #2CEBFF) drop-shadow(0 0 28px #FF4FA3);animation:tk-ult 2.4s ease-in-out infinite alternate}
+@keyframes tk-ult{from{filter:drop-shadow(0 0 6px #FFFFFF) drop-shadow(0 0 14px #2CEBFF) drop-shadow(0 0 24px #FF4FA3)}to{filter:drop-shadow(0 0 9px #FFFFFF) drop-shadow(0 0 24px #2CEBFF) drop-shadow(0 0 44px #FF4FA3)}}
 .shark.boss{filter:drop-shadow(0 0 6px #FFFFFF) drop-shadow(0 0 14px #2CEBFF) drop-shadow(0 0 34px rgba(44,235,255,.8))}
 .evolving .rise{animation:tk-evo 1.8s ease-out both}
 @keyframes tk-evo{0%{transform:scale(.7);filter:brightness(1)}35%{transform:scale(1.25);filter:brightness(3.5)}70%{transform:scale(.95);filter:brightness(2)}100%{transform:none;filter:none}}
@@ -245,7 +247,7 @@ details.rev[open] summary::after{content:"\2212"}
 .tstatus{margin:0;font-size:.92rem;line-height:1.35}
 .trule{margin:0;font-size:.8rem;color:var(--soft)}
 @media (max-width:640px){.tank{grid-template-columns:1fr}.tankinfo{border-left:0;border-top:2px solid var(--ink)}.water{height:130px}}
-@media (prefers-reduced-motion:reduce){.swimmer,.flip,.bob,.bub,.shark.chomp,.shark.ouch,.rising .rise,.evolving .rise{animation:none}.sinker{animation-duration:.01s}.pop.go{animation:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.swimmer,.flip,.bob,.bub,.shark.chomp,.shark.ouch,.shark.ult,.rising .rise,.evolving .rise{animation:none}.sinker{animation-duration:.01s}.pop.go{animation:none;opacity:1}}
 
 /* lessons */
 .lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
@@ -307,15 +309,36 @@ details.sol summary{cursor:pointer;font-weight:700}
 .chalktog:hover{background:var(--muted)}
 .chalktog .caret{display:inline-block;transition:transform .15s}
 .chalktog[aria-expanded="true"] .caret{transform:rotate(180deg)}
-.chalk{margin-top:10px;border:8px solid #7A5230;border-radius:8px;background:#1F3A2F;overflow:hidden;box-shadow:3px 3px 0 var(--grid2)}
-.chalkbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 10px;background:#18302A;border-bottom:1px solid rgba(244,241,232,.15)}
-.chalkc{width:26px;height:26px;border-radius:50%;border:2px solid rgba(0,0,0,.35);padding:0;cursor:pointer}
-.chalkc[aria-pressed="true"]{outline:3px solid #F4F1E8;outline-offset:2px}
-.cbtn{font:600 .85rem var(--sans);color:#F4F1E8;background:transparent;border:1.5px solid rgba(244,241,232,.55);border-radius:5px;padding:4px 10px;cursor:pointer}
-.cbtn:hover{background:rgba(244,241,232,.12)}
-.cbtn[aria-pressed="true"]{background:#F4F1E8;color:#18302A}
-.chalk :focus-visible{outline-color:#F4F1E8}
-canvas.board{display:block;width:100%;height:260px;touch-action:none;cursor:crosshair;background:radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.05),transparent 60%),#1F3A2F}
+.chalk{margin-top:10px;border:3px solid #FFFFFF;border-radius:10px;background:#0A0A0A;overflow:hidden;box-shadow:0 0 0 2px var(--ink),5px 5px 0 2px var(--grid2)}
+.chalk[hidden]{display:none!important}
+.chalkbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:8px 10px;background:#141414;border-bottom:1px solid rgba(255,255,255,.2)}
+.chalkc{width:26px;height:26px;border-radius:50%;border:2px solid rgba(0,0,0,.4);padding:0;cursor:pointer}
+.chalkc[aria-pressed="true"]{outline:3px solid #FFFFFF;outline-offset:2px}
+.cbtn{font:600 .85rem var(--sans);color:#F4F1E8;background:transparent;border:1.5px solid rgba(244,241,232,.6);border-radius:5px;padding:4px 10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.cbtn:hover{background:rgba(244,241,232,.14)}
+.cbtn[aria-pressed="true"]{background:#F4F1E8;color:#111111}
+.ericon{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;display:inline-block}
+.fsbtn{margin-left:auto}
+.chalk :focus-visible{outline-color:#FFFFFF}
+.cwrap{position:relative}
+canvas.board{display:block;width:100%;height:260px;touch-action:none;cursor:crosshair;background:#0A0A0A}
+.chalk.erasing canvas.board{cursor:none}
+.ering{position:absolute;left:0;top:0;border-radius:50%;border:2px solid #FFFFFF;box-shadow:0 0 0 1px rgba(0,0,0,.7),inset 0 0 0 1px rgba(0,0,0,.7);background:rgba(255,255,255,.1);pointer-events:none;display:none}
+.ering.show{display:block}
+.chalk.fs{position:fixed;inset:0;z-index:70;margin:0;border-radius:0;display:flex;flex-direction:column;box-shadow:none;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.chalk.fs .cwrap{flex:1;min-height:0}
+.chalk.fs canvas.board{position:absolute;inset:0;height:100%!important}
+html.noscroll,html.noscroll body{overflow:hidden}
+/* question layout with the chalkboard beside it */
+.qgrid{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "side" "body";column-gap:28px}
+.qhead{grid-area:head;min-width:0}
+.qside{grid-area:side;min-width:0}
+.qbody{grid-area:body;min-width:0}
+@media (min-width:1000px){
+  .qgrid.on{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);grid-template-areas:"head side" "body side";align-items:start}
+  .qgrid.on .qside{position:sticky;top:12px}
+  .qgrid.on .chalkwrap{margin:0}
+}
 
 /* exams */
 .examhead{margin:0 0 6px;font-weight:800;font-size:1.05rem}
@@ -326,18 +349,54 @@ canvas.board{display:block;width:100%;height:260px;touch-action:none;cursor:cros
 .facts a{color:var(--ink);font-weight:700}
 @media (prefers-reduced-motion:reduce){.chalktog .caret{transition:none}}
 
-/* welcome bar */
-body{padding-bottom:96px}
-.welcome{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--ink);color:var(--paper);padding:10px 20px calc(10px + env(safe-area-inset-bottom,0px));box-shadow:0 -4px 0 var(--grid2)}
-.welcome :focus-visible{outline-color:var(--hi)}
-.wl-in{max-width:920px;margin:0 auto;display:flex;align-items:center;gap:6px 12px;flex-wrap:wrap}
-.wl-hi{font-weight:800;font-size:1.12rem}
-.wl-hi b{background:var(--hi);color:var(--hi-ink);padding:0 .3em;border-radius:3px}
-.wl-btn{font:inherit;font-weight:700;font-size:.85rem;border:2px solid var(--paper);background:transparent;color:var(--paper);border-radius:6px;padding:3px 10px;cursor:pointer}
-.wl-btn.fill{background:var(--paper);color:var(--ink)}
-.wl-in input{font:inherit;padding:4px 10px;border-radius:6px;border:2px solid var(--paper);background:var(--paper);color:var(--ink);width:min(220px,56vw)}
-.wl-sync{margin:0 0 0 auto;font-size:.8rem;opacity:.85;max-width:44ch}
-@media (max-width:640px){.wl-sync{margin:0;flex-basis:100%}}
+/* sign-in dialog */
+.modal{position:fixed;inset:0;z-index:60;background:rgba(20,5,16,.55);display:grid;place-items:center;padding:16px}
+.modal[hidden]{display:none}
+.mbox{position:relative;background:var(--card);color:var(--ink);border:2px solid var(--ink);border-radius:8px;box-shadow:6px 6px 0 var(--grid2);width:min(420px,100%);max-height:calc(100vh - 32px);overflow:auto;padding:22px}
+.mbox h2{margin:0 0 14px;font-size:1.4rem}
+.mtabs{display:flex;border:2px solid var(--ink);border-radius:6px;overflow:hidden;margin-bottom:16px}
+.mtabs button{flex:1;font:inherit;font-weight:700;background:var(--card);color:var(--ink);border:0;padding:8px;cursor:pointer}
+.mtabs button[aria-selected="true"]{background:var(--hi);color:var(--hi-ink)}
+.mtabs button+button{border-left:2px solid var(--ink)}
+.aufield{display:grid;gap:4px;margin-bottom:12px;font-weight:700;font-size:.92rem}
+.aufield input{font:inherit;font-weight:400;font-size:1rem;padding:9px 12px;border:2px solid var(--ink);border-radius:6px;background:var(--card);color:var(--ink)}
+.aufield .note{font-weight:400}
+.chk{display:flex;gap:8px;align-items:center;margin-bottom:12px;font-size:.95rem}
+.chk input{width:18px;height:18px}
+.aumsg{min-height:1.2em;margin:0 0 10px;font-size:.92rem;color:var(--bad);font-weight:600}
+.aumsg.ok{color:var(--good)}
+.btn.full{width:100%}
+.linkbtn{background:none;border:0;padding:0;font:inherit;font-weight:700;color:var(--ink);text-decoration:underline;cursor:pointer;margin-top:12px}
+.mclose{position:absolute;top:8px;right:12px;background:none;border:0;font-size:1.7rem;line-height:1;color:var(--ink);cursor:pointer;padding:4px}
+.orline{display:flex;align-items:center;gap:10px;color:var(--soft);margin:16px 0 12px;font-size:.9rem}
+.orline::before,.orline::after{content:"";flex:1;border-top:2px solid var(--line)}
+
+/* account menu and welcome */
+.top nav{margin-left:auto}
+.acct{display:inline-flex}
+.acctbtn{font:inherit;font-weight:700;color:var(--ink);background:var(--card);border:2px solid var(--ink);border-radius:999px;padding:5px 14px;cursor:pointer;display:inline-flex;gap:8px;align-items:center;max-width:230px}
+.acctbtn:hover{background:var(--muted)}
+.acctname{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acctbtn .caret{display:inline-block;transition:transform .15s}
+.acctbtn[aria-expanded="true"] .caret{transform:rotate(180deg)}
+.acbody{padding:8px 8px 6px;display:grid;gap:8px}
+.acl{font-weight:800;font-size:.92rem}
+.acrow{display:flex;gap:8px}
+.acrow input{flex:1;min-width:0;font:inherit;padding:7px 10px;border:2px solid var(--ink);border-radius:6px;background:var(--card);color:var(--ink)}
+.acsaved{margin:0;min-height:1em;font-size:.85rem;color:var(--good);font-weight:600}
+.acmeta{margin:0;font-size:.9rem;overflow-wrap:anywhere}
+.acsync{margin:0;font-size:.82rem;color:var(--soft)}
+.hello{position:fixed;inset:0;z-index:55;display:grid;place-items:center;padding:16px;background:rgba(20,5,16,.45);transition:opacity .25s}
+.hello[hidden]{display:none}
+.hello.out{opacity:0}
+.hellobox{position:relative;overflow:hidden;background:var(--card);border:2px solid var(--ink);border-radius:10px;box-shadow:8px 8px 0 var(--grid2);padding:28px 30px 34px;text-align:center;width:min(460px,100%)}
+.hellokick{margin:0 0 6px;font-weight:800;letter-spacing:.08em;font-size:.8rem;color:var(--soft)}
+.hellobox h2{margin:0 0 20px;font-size:clamp(1.8rem,1.4rem + 2vw,2.5rem);letter-spacing:-.03em;line-height:1.15}
+#helloName{background:var(--hi);color:var(--hi-ink);padding:0 .25em;border-radius:4px;overflow-wrap:anywhere}
+.hellobar{position:absolute;left:0;right:0;bottom:0;height:6px;background:var(--muted)}
+.hellobar span{display:block;height:100%;background:var(--ink);transform-origin:left;animation:hello-t 5s linear forwards}
+@keyframes hello-t{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@media (prefers-reduced-motion:reduce){.hello{transition:none}.hellobar span{animation:none}.acctbtn .caret{transition:none}}
 
 footer{padding:10px 0 36px;color:var(--soft);font-size:.86rem;max-width:70ch}
 
@@ -355,6 +414,9 @@ footer{padding:10px 0 36px;color:var(--soft);font-size:.86rem;max-width:70ch}
 }
 @media (prefers-reduced-motion:reduce){.mark{transition:none}}
 </style>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
 </head>
 <body>
 <div class="wrap">
@@ -374,12 +436,13 @@ footer{padding:10px 0 36px;color:var(--soft);font-size:.86rem;max-width:70ch}
       <a href="#formulas" data-route="formulas">Formulas and tips</a>
       <a href="#progress" data-route="progress">Progress</a>
     </nav>
+    <div class="acct"><button type="button" class="acctbtn" id="acctbtn" aria-expanded="false" aria-controls="acctpanel"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="5.5" r="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M2.5 14c.8-3 3-4.5 5.5-4.5s4.7 1.5 5.5 4.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span class="acctname">Set your name</span><span class="caret" aria-hidden="true">▾</span></button><div class="ddpanel" id="acctpanel" hidden></div></div>
   </header>
   <section id="tank" class="tank" aria-label="Your shark"></section>
   <main id="main"></main>
   <footer>Problems are original and written for this site, with new numbers every time. SATMAXXING isn’t affiliated with or endorsed by College Board. SAT is a registered trademark of College Board.</footer>
 </div>
-<div id="welcome" class="welcome" aria-label="Your name and save status"></div>
+<div id="hello" class="hello" hidden><div class="hellobox" role="dialog" aria-labelledby="helloTitle"><p class="hellokick">SATMAXXING</p><h2 id="helloTitle">Welcome, <span id="helloName">maxxer</span></h2><button type="button" class="btn" id="lockin">Time to lock in</button><div class="hellobar" aria-hidden="true"><span></span></div></div></div>
 
 <script>
 (function(){
@@ -412,15 +475,28 @@ function tm(c,v){if(c===0) return "";const a=Math.abs(c);return (c<0?" \u2212 ":
 // leading term
 function ld(c,v){if(v){if(c===1) return v; if(c===-1) return "\u2212"+v;} return N(c)+(v||"");}
 const X="*x*",Y="*y*";
-function valMC(correct,cands){
-  const vals=[correct];
-  const add=c=>{if(c&&vals.length<4&&Number.isFinite(c.v)&&!vals.some(v=>Math.abs(v.v-c.v)<1e-9)) vals.push(c);};
-  cands.forEach(add);
-  for(let k=1;vals.length<4;k++){add({s:N(correct.v+k),v:correct.v+k});add({s:N(correct.v-k),v:correct.v-k});}
-  vals.sort((a,b)=>a.v-b.v);
-  return{ch:vals.map(v=>v.s),a:vals.indexOf(correct)};
+function valMC(correct,cands,opt){
+  opt=opt||{};
+  const pool=[],near=(a,b)=>Math.abs(a-b)<1e-9;
+  cands.forEach(c=>{if(c&&Number.isFinite(c.v)&&!near(c.v,correct.v)&&!pool.some(p=>near(p.v,c.v))) pool.push(c);});
+  const mk=opt.mk||(opt.synth?(v=>({s:N(v),v})):null),has=v=>near(v,correct.v)||pool.some(p=>near(p.v,v));
+  const lo=pool.filter(c=>c.v<correct.v),hi=pool.filter(c=>c.v>correct.v);
+  if(mk){
+    for(let k=1;lo.length<3&&k<40;k++){const v=correct.v-k;if(opt.min!==undefined&&v<opt.min) break;if(!has(v)){const c=mk(v);pool.push(c);lo.push(c);}}
+    for(let k=1;hi.length<3&&k<40;k++){const v=correct.v+k;if(!has(v)){const c=mk(v);pool.push(c);hi.push(c);}}
+  }
+  // The real SAT lists number choices from least to greatest. Keep that order only when the
+  // correct answer can land in any of the four spots; otherwise shuffle, so no letter is favored.
+  if(lo.length>=3&&hi.length>=3){
+    const p=ri(0,3),ch=lo.slice(0,p).concat([correct],hi.slice(0,3-p)).sort((a,b)=>a.v-b.v);
+    return{ch:ch.map(c=>c.s),a:ch.indexOf(correct)};
+  }
+  const pick3=pool.slice(0,3);
+  for(let k=1;pick3.length<3;k++){[correct.v+k,correct.v-k].forEach(v=>{if(pick3.length<3&&!has(v)){const c={s:N(v),v};pool.push(c);pick3.push(c);}});}
+  const ch=shuffle([correct].concat(pick3));
+  return{ch:ch.map(c=>c.s),a:ch.indexOf(correct)};
 }
-function numMC(correct,cands){return valMC({s:N(correct),v:correct},cands.map(c=>({s:N(c),v:c})));}
+function numMC(correct,cands,opt){return valMC({s:N(correct),v:correct},cands.map(c=>({s:N(c),v:c})),Object.assign({synth:true},opt||{}));}
 function strMC(correct,ds){const sh=shuffle([correct].concat(ds));return{ch:sh,a:sh.indexOf(correct)};}
 const mcq=(o,mc)=>Object.assign(o,mc);
 
@@ -584,7 +660,7 @@ const QUESTIONS=[
     const m=ri(2,6),b=2*m,t=m*m;
     return mcq({q:`The equation *x*^2 + ${b}*x* + *c* = 0 has no real solutions. Which could be the value of *c*?`,
       ex:`No real solutions means the discriminant is negative: ${b}^2 − 4(1)(*c*) < 0, so ${b*b} − 4*c* < 0 and *c* > ${t}. Only ${t+1} is greater than ${t}. (At *c* = ${t} there is exactly one solution, *x* = −${m}.)`},
-      numMC(t+1,[t-3,t-1,t]));
+      numMC(t+1,[t-3,t-1,t],{synth:false}));
   }),
   tpl("adv5","adv",2,()=>{
     const f=pick([2,2,3]),n0=pick([100,200,250,300,400,500]),p=ri(2,5),n=f===3?ri(2,4):ri(3,5),hrs=p*n,mult=Math.pow(f,n),ans=n0*mult;
@@ -636,7 +712,7 @@ const QUESTIONS=[
       let a,b,c,d,e;do{a=ri(2,4);b=ri(2,3);c=ri(1,5);d=ri(1,6);e=a*b+c-d;}while(e<2);
       return mcq({q:`For *x* > 0, which expression is equivalent to [[(*x*^{${a}})^{${b}} · *x*^{${c}}|*x*^{${d}}]]?`,
         ex:`A power of a power multiplies: (*x*^{${a}})^{${b}} = *x*^{${a*b}}. Multiplying adds exponents: *x*^{${a*b}} · *x*^{${c}} = *x*^{${a*b+c}}. Dividing subtracts: *x*^{${a*b+c} − ${d}} = *x*^{${e}}.`},
-        valMC(xo(e),[xo(a+b+c-d),xo(a*b+c+d),xo(a*b*c-d),xo(e+1),xo(e-1)]));
+        valMC(xo(e),[xo(a+b+c-d),xo(a*b+c+d),xo(a*b*c-d),xo(e+1),xo(e-1)],{mk:xo,min:1}));
     }
     const a=ri(2,5),b=a+ri(2,5),n=b-a;
     return mcq({q:`For *x* > 0, which expression is equivalent to [[*x*^{${a}}|*x*^{${b}}]]?`,
@@ -705,7 +781,7 @@ const QUESTIONS=[
     const v=[];let x=ri(1,6);for(let i=0;i<5;i++){v.push(x);x+=ri(1,5);}
     const big=Math.random()<.5,nv=big?v[4]+ri(20,40):v[0]-ri(20,40);
     const change=big?`The largest value is changed from ${v[4]} to ${nv}.`:`The smallest value is changed from ${v[0]} to ${N(nv)}.`;
-    return {q:`A data set is ${v.join(", ")}. ${change} Which of the following does NOT change?`,ch:["Mean","Median","Range","Standard deviation"],a:1,
+    return {q:`A data set is ${v.join(", ")}. ${change} Which of the following does NOT change?`,...strMC("Median",["Mean","Range","Standard deviation"]),
       ex:`The median is the middle value (${v[2]}), and the middle position didn’t move. The mean, range, and standard deviation all depend on the extreme value, so they all change. Outliers move the mean and the spread but not the median.`};
   }),
   tpl("data4","data",1,()=>{
@@ -853,7 +929,7 @@ const QUESTIONS=[
     const cands=[{s:N(r*r),v:r*r},F>0?{s:N(F),v:F}:null,F>0&&!Number.isInteger(sq)?{s:`{{${F}}}`,v:sq}:null,{s:N(2*r),v:2*r},{s:N(r+1),v:r+1}];
     return mcq({q:`A circle in the *xy*-plane has equation *x*^2 + *y*^2${tm(D,X)}${tm(E,Y)} = ${N(F)}. What is its radius?`,
       ex:`Complete the square: (*x*^2${tm(D,X)} + ${h*h}) + (*y*^2${tm(E,Y)} + ${k*k}) = ${N(F)} + ${h*h} + ${k*k}, so (*x*${tm(-h)})^2 + (*y*${tm(-k)})^2 = ${r*r}. Then *r*^2 = ${r*r} and *r* = ${r}. The center is ${pt(h,k)}. Choosing ${r*r} is the classic trap: that’s *r*^2, not *r*.`},
-      valMC({s:N(r),v:r},cands));
+      valMC({s:N(r),v:r},cands,{mk:numO,min:1}));
   }),
   tpl("geo3","geo",2,()=>{
     const t=pick([[3,4,5],[5,12,13],[8,15,17],[7,24,25]]),sw=Math.random()<.5,a=sw?t[1]:t[0],b=sw?t[0]:t[1],c=t[2],askCos=Math.random()<.55;
@@ -868,7 +944,7 @@ const QUESTIONS=[
     const right=askArea?o(r*r):o(2*r);
     return mcq(askArea?{q:`A circle has a circumference of ${2*r}π. What is its area?`,ex:`*C* = 2π*r* = ${2*r}π, so *r* = ${r}. The area is π*r*^2 = ${r*r}π.`}
       :{q:`A circle has an area of ${r*r}π. What is its circumference?`,ex:`*A* = π*r*^2 = ${r*r}π, so *r*^2 = ${r*r} and *r* = ${r}. The circumference is 2π*r* = ${2*r}π.`},
-      valMC(right,askArea?[o(r),o(2*r),o(4*r*r)]:[o(r),o(r*r),o(2*r*r)]));
+      valMC(right,askArea?[o(r),o(2*r),o(4*r*r)]:[o(r),o(r*r),o(2*r*r)],{mk:o,min:1}));
   }),
   tpl("geo5","geo",1,()=>{
     const t=pick([[1,2,3],[2,3,4],[1,3,5],[2,3,5],[3,4,5],[1,4,5],[4,5,6],[2,5,8]]),x=180/(t[0]+t[1]+t[2]),askL=Math.random()<.6;
@@ -979,8 +1055,13 @@ const SHARK={max:10,start:6,feed:2,miss:3,revive:5,afterEvolve:4,day:864e5};
 const STAGES=[
   {lv:1,name:"Guppy Shark"},{lv:8,name:"Reef Rookie"},{lv:16,name:"Fin Flipper"},{lv:25,name:"Tide Grinder"},
   {lv:34,name:"Deep Diver"},{lv:44,name:"Riptide Hunter"},{lv:54,name:"Thunder Fin"},{lv:64,name:"Megalodon Jr."},
-  {lv:75,name:"Abyss Lord"},{lv:87,name:"Sigma Shark"},{lv:100,name:"Boss Mogger Sigma"}
+  {lv:75,name:"Abyss Lord"},{lv:87,name:"Sigma Shark"},{lv:100,name:"Boss Mogger Sigma"},
+  {lv:140,name:"Aura Megalodon"},{lv:190,name:"Rizzler of the Reef"},{lv:250,name:"Gigachad Great White"},{lv:320,name:"Kraken Slayer"},
+  {lv:400,name:"Tsunami Titan"},{lv:480,name:"Cosmic Leviathan"},{lv:560,name:"Galaxy-Brain Shark"},{lv:620,name:"Final Boss of the Deep"},
+  {lv:670,name:"ULT Hypergamy"}
 ];
+const BOSS=10;
+function sharkW(st){return 96+Math.min(st,BOSS)*8+Math.max(0,st-BOSS)*3;}
 const LAST=STAGES.length-1;
 
 /* ---------- storage ---------- */
@@ -1047,12 +1128,13 @@ async function pushCloud(){
   try{await cloud.ref.set({store:JSON.parse(JSON.stringify(store)),updatedAt:Date.now()});}
   catch(e){
     if(e&&(e.code==="invalid_argument"||e.code==="revoked"||e.code==="not_granted")){cloud.on=false;cloud.state="readonly";renderWelcome();}
+    else if(e&&e.code==="permission-denied"){cloud.on=false;cloud.state="denied";renderWelcome();}
   }
   cloud.writing=false;
   if(cloud.pending){cloud.pending=false;pushCloud();}
 }
 async function initCloud(){
-  if(!window.claude||typeof window.claude.use!=="function"){cloud.state="local";renderWelcome();return;}
+  if(!window.claude||typeof window.claude.use!=="function"){if(window.firebase&&typeof window.firebase.initializeApp==="function") initFirebase(); else{cloud.state="local";renderWelcome();}return;}
   cloud.state="checking";renderWelcome();
   try{
     const user=await window.claude.use("user");
@@ -1070,6 +1152,138 @@ async function initCloud(){
   const ev=applyDecay();
   render();renderTank(ev||"load");renderWelcome();
 }
+
+/* ---------- email accounts (Firebase) ---------- */
+const FIREBASE_CONFIG={
+  apiKey:"AIzaSyAX7ROOllX9QvqvjMfH0TR7naflV0IBWMo",
+  authDomain:"satmaxxing.firebaseapp.com",
+  projectId:"satmaxxing",
+  storageBucket:"satmaxxing.firebasestorage.app",
+  messagingSenderId:"404549777758",
+  appId:"1:404549777758:web:8fecb6534b4fe0869437cf"
+};
+let fb=null;
+function hasProgress(s){return Object.keys(s.q).length>0||s.sets.length>0||s.shark.stage>0;}
+function mergeStores(a,b){
+  if(!hasProgress(a)) return Object.assign(b,{name:b.name||a.name});
+  if(!hasProgress(b)) return Object.assign(a,{name:a.name||b.name});
+  const q=Object.assign({},b.q);
+  Object.keys(a.q).forEach(k=>{if(!q[k]||a.q[k].n>q[k].n) q[k]=a.q[k];});
+  const seen={},sets=a.sets.concat(b.sets).filter(x=>{const k=x.t+"|"+x.c+"|"+x.n;if(seen[k]) return false;seen[k]=1;return true;}).sort((x,y)=>y.t-x.t).slice(0,30);
+  const sa=a.shark,sb=b.shark;
+  const shark=(sb.gone&&!sa.gone)?sa:(sa.gone&&!sb.gone)?sb:(sa.stage!==sb.stage?(sa.stage>sb.stage?sa:sb):(sa.full>=sb.full?sa:sb));
+  return{q,sets,shark,name:b.name||a.name};
+}
+function initFirebase(){
+  try{firebase.initializeApp(FIREBASE_CONFIG);fb={auth:firebase.auth(),db:firebase.firestore(),user:null};}
+  catch(e){cloud.state="local";renderWelcome();return;}
+  cloud.state="checking";renderWelcome();
+  fb.auth.onAuthStateChanged(async u=>{
+    fb.user=u;
+    if(!u){cloud.on=false;cloud.ref=null;cloud.state="signedout";renderWelcome();return;}
+    if(u.displayName) profileName=u.displayName.split(" ")[0];
+    cloud.state="checking";renderWelcome();
+    const docRef=fb.db.collection("users").doc(u.uid);
+    cloud.ref={get:()=>docRef.get().then(s=>({exists:s.exists,data:()=>s.data()})),set:o=>docRef.set(o)};
+    try{
+      const snap=await withTimeout(cloud.ref.get(),12000);
+      if(snap.exists){const d=snap.data();if(d&&d.store){store=mergeStores(store,normalize(d.store));saveLocal();}}
+      cloud.on=true;cloud.state="cloud";
+      await pushCloud();
+    }catch(e){cloud.on=false;cloud.state=e&&e.code==="permission-denied"?"denied":"offline";}
+    const ev=applyDecay();render();renderTank(ev||"load");renderWelcome();
+  });
+}
+async function logOut(){
+  if(!fb) return;
+  clearTimeout(cloud.timer);
+  if(cloud.on) await pushCloud();
+  cloud.on=false;
+  try{await fb.auth.signOut();}catch(e){}
+  store=normalize(null);saveLocal();session=null;stopClock();profileName="";
+  render();renderTank("load");renderWelcome();
+}
+
+/* sign-in dialog */
+let authTab="login",authBusy=false,authOpener=null;
+const AUTH_ERR={
+  "auth/invalid-email":"That email address doesn’t look right.",
+  "auth/missing-email":"Enter your email address first.",
+  "auth/user-not-found":"Email or password is incorrect.",
+  "auth/wrong-password":"Email or password is incorrect.",
+  "auth/invalid-credential":"Email or password is incorrect.",
+  "auth/invalid-login-credentials":"Email or password is incorrect.",
+  "auth/email-already-in-use":"There’s already an account with that email. Try logging in instead.",
+  "auth/weak-password":"Use a password with at least 6 characters.",
+  "auth/missing-password":"Enter your password.",
+  "auth/too-many-requests":"Too many tries. Wait a few minutes and try again.",
+  "auth/network-request-failed":"Couldn’t connect. Check your internet connection and try again.",
+  "auth/operation-not-allowed":"This sign-in method isn’t turned on yet.",
+  "auth/popup-closed-by-user":"The Google window was closed before signing in finished.",
+  "auth/cancelled-popup-request":"The Google window was closed before signing in finished.",
+  "auth/popup-blocked":"Your browser blocked the Google window. Allow pop-ups for this site and try again.",
+  "auth/unauthorized-domain":"This website’s address isn’t approved for sign-in yet. The site owner needs to add it in Firebase."
+};
+const $auth=document.createElement("div");
+$auth.className="modal";$auth.id="authModal";$auth.hidden=true;
+document.body.appendChild($auth);
+function renderAuth(){
+  const su=authTab==="signup";
+  $auth.innerHTML='<div class="mbox" role="dialog" aria-modal="true" aria-labelledby="authTitle">'+
+    '<button type="button" class="mclose" data-au="close" aria-label="Close">×</button>'+
+    '<h2 id="authTitle">'+(su?"Create your account":"Log in")+'</h2>'+
+    '<div class="mtabs" role="tablist" aria-label="Log in or sign up"><button type="button" role="tab" data-au="tab" data-v="login" aria-selected="'+!su+'">Log in</button><button type="button" role="tab" data-au="tab" data-v="signup" aria-selected="'+su+'">Sign up</button></div>'+
+    '<form id="authForm" novalidate>'+
+    '<label class="aufield">Email<input type="email" id="auEmail" autocomplete="email" required></label>'+
+    '<label class="aufield">Password<input type="password" id="auPass" autocomplete="'+(su?"new-password":"current-password")+'" required>'+(su?'<span class="note">At least 6 characters.</span>':'')+'</label>'+
+    (su?'<label class="chk"><input type="checkbox" id="auAge"> I’m 13 or older</label>':'')+
+    '<p class="aumsg" id="auMsg" role="alert"></p>'+
+    '<button type="submit" class="btn full" id="auSubmit">'+(su?"Create account":"Log in")+'</button></form>'+
+    (su?'':'<button type="button" class="linkbtn" data-au="forgot">Forgot password?</button>')+
+    '<div class="orline">or</div><button type="button" class="btn ghost full" data-au="google">Continue with Google</button>'+
+    '<p class="note" style="margin-top:14px">Your progress, shark and name save to your account, so you can pick up where you left off on any device. Anything you’ve done on this device so far is kept.</p></div>';
+}
+function authMsg(t,ok){const m=document.getElementById("auMsg");if(m){m.textContent=t;m.className="aumsg"+(ok?" ok":"");}}
+function openAuth(tab){
+  if(!fb) return;
+  authOpener=document.activeElement;authTab=tab||"login";renderAuth();$auth.hidden=false;
+  const e=document.getElementById("auEmail");if(e) e.focus();
+}
+function closeAuth(){$auth.hidden=true;$auth.innerHTML="";if(authOpener&&authOpener.focus) authOpener.focus();}
+function ageOk(){const c=document.getElementById("auAge");return authTab!=="signup"||(c&&c.checked);}
+async function doAuth(kind){
+  if(authBusy||!fb) return;
+  const email=(document.getElementById("auEmail")||{}).value||"",pass=(document.getElementById("auPass")||{}).value||"";
+  if((kind==="signup"||kind==="google")&&!ageOk()){authMsg("Please confirm you’re 13 or older to create an account.");return;}
+  if(kind==="forgot"&&!email.trim()){authMsg("Type your email address above, then tap “Forgot password?” again.");return;}
+  authBusy=true;const sb=document.getElementById("auSubmit");if(sb) sb.disabled=true;
+  try{
+    if(kind==="login") await fb.auth.signInWithEmailAndPassword(email.trim(),pass);
+    else if(kind==="signup") await fb.auth.createUserWithEmailAndPassword(email.trim(),pass);
+    else if(kind==="google") await fb.auth.signInWithPopup(new firebase.auth.GoogleAuthProvider());
+    else if(kind==="forgot"){await fb.auth.sendPasswordResetEmail(email.trim());authMsg("If there’s an account for that email, a reset link is on its way. Check your spam folder too.",true);}
+    if(kind!=="forgot") closeAuth();
+  }catch(e){authMsg(AUTH_ERR[e&&e.code]||"Something went wrong. Please try again.");}
+  authBusy=false;const sb2=document.getElementById("auSubmit");if(sb2) sb2.disabled=false;
+}
+$auth.addEventListener("click",function(e){
+  if(e.target===$auth){closeAuth();return;}
+  const b=e.target.closest("[data-au]");if(!b) return;
+  const a=b.dataset.au;
+  if(a==="close") closeAuth();
+  else if(a==="tab"){authTab=b.dataset.v;renderAuth();const el=document.getElementById("auEmail");if(el) el.focus();}
+  else doAuth(a);
+});
+$auth.addEventListener("submit",function(e){e.preventDefault();doAuth(authTab);});
+$auth.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){e.stopPropagation();closeAuth();return;}
+  if(e.key==="Tab"){
+    const f=[...$auth.querySelectorAll("button,input")].filter(x=>!x.disabled);
+    if(!f.length) return;
+    if(e.shiftKey&&document.activeElement===f[0]){e.preventDefault();f[f.length-1].focus();}
+    else if(!e.shiftKey&&document.activeElement===f[f.length-1]){e.preventDefault();f[0].focus();}
+  }
+});
 
 /* ---------- state ---------- */
 const setup={domains:new Set(Object.keys(DOMAINS)),count:10,mode:"practice",missed:false};
@@ -1242,9 +1456,9 @@ function viewQuestion(){
   const clockText=timed?fmt(s.left):fmt((Date.now()-s.qStart)/1000);
   return (s.title?'<p class="examhead">'+esc(s.title)+'</p>':'')+'<div class="topbar"><div class="ticks" id="ticks" role="group" aria-label="Problems in this set">'+ticksHtml(s)+'</div>'+
     '<span id="clock" class="clock'+(timed&&s.left<=60?" low":"")+'" role="timer" aria-label="'+(timed?"Time remaining":"Time on this problem")+'">'+clockText+'</span></div>'+
-    '<article class="panel sheet"><div class="meta"><span class="chip">'+esc(DOMAINS[q.d].name)+'</span><span class="lv">'+LEVELS[q.lv-1]+'</span><span class="lv">Problem '+(s.i+1)+' of '+s.qs.length+'</span></div>'+
+    '<article class="panel sheet"><div class="qgrid'+(boardOpen?" on":"")+'"><div class="qhead"><div class="meta"><span class="chip">'+esc(DOMAINS[q.d].name)+'</span><span class="lv">'+LEVELS[q.lv-1]+'</span><span class="lv">Problem '+(s.i+1)+' of '+s.qs.length+'</span></div>'+
     '<p class="qtext" tabindex="-1">'+M(q.q)+'</p>'+(q.fig?'<div class="fig">'+q.fig+'</div>':'')+
-    chalkHtml("s"+s.i)+body+fb+warn+actions+'</article>';
+    '</div><div class="qside">'+chalkHtml("s"+s.i)+'</div><div class="qbody">'+body+fb+warn+actions+'</div></div></article>';
 }
 
 function viewResults(){
@@ -1568,8 +1782,8 @@ function viewLesson(id){
 const $tank=document.getElementById("tank");
 let tankKey=null;
 function sharkSvg(st){
-  const w=96+st*8,h=w/2;
-  let s='<svg class="shark'+(st>=LAST?" boss":"")+'" viewBox="0 0 120 60" width="'+w+'" height="'+h+'" aria-hidden="true" style="--glow:'+(4+st)+'px">';
+  const w=sharkW(st),h=w/2;
+  let s='<svg class="shark'+(st>=LAST?" ult":st>=BOSS?" boss":"")+'" viewBox="0 0 120 60" width="'+w+'" height="'+h+'" aria-hidden="true" style="--glow:'+Math.min(4+st,14)+'px">';
   s+='<path d="M14 31 L2 12 Q8 31 2 50 Z" fill="#0FC2F0"/><path d="M52 19 L60 3 L70 20 Z" fill="#0FC2F0"/>';
   if(st>=7) s+='<path d="M74 22 L78 13 L83 23 Z M41 22 L44 14 L49 22 Z" fill="#0FC2F0"/>';
   s+='<path d="M12 31 C26 17 62 13 92 21 C104 24 113 29 117 33 C110 39 98 43 86 44 C60 47 26 45 12 31 Z" fill="#22E4FF"/>';
@@ -1581,7 +1795,11 @@ function sharkSvg(st){
   else s+='<circle cx="100" cy="28" r="2.6" fill="#071226"/>';
   s+='<path d="M103 37 Q108 39 113 35" stroke="#071226" stroke-width="1.6" fill="none" stroke-linecap="round"/>';
   if(st>=3) s+='<path d="M104 37.6 l1.4 2.6 l1.4 -2.6 Z M107.4 38.2 l1.4 2.6 l1.4 -2.6 Z M110.6 37.2 l1.3 2.4 l1.3 -2.4 Z" fill="#FFFFFF"/>';
-  if(st>=LAST) s+='<path d="M86 21 L88 9 L93 15 L96 5 L99 15 L104 9 L106 21 Z" fill="#FFD23F" stroke="#B8860B" stroke-width="1"/><circle cx="96" cy="15" r="1.6" fill="#FF4FA3"/>';
+  if(st>=BOSS) s+='<path d="M86 21 L88 9 L93 15 L96 5 L99 15 L104 9 L106 21 Z" fill="#FFD23F" stroke="#B8860B" stroke-width="1"/><circle cx="96" cy="15" r="1.6" fill="#FF4FA3"/>';
+  if(st>=12) s+='<path d="M24 27 L18 33 L22 33 L19 39 L27 31 L23 31 Z" fill="#FF4FA3"/>';
+  if(st>=14) s+='<ellipse cx="96" cy="2.8" rx="9" ry="2.4" fill="none" stroke="#FFD23F" stroke-width="1.6"/>';
+  if(st>=16) s+='<path d="M30 9 l1.2 3 3 1.2 -3 1.2 -1.2 3 -1.2 -3 -3 -1.2 3 -1.2 Z M113 13 l.9 2.2 2.2 .9 -2.2 .9 -.9 2.2 -.9 -2.2 -2.2 -.9 2.2 -.9 Z M8 50 l.9 2.2 2.2 .9 -2.2 .9 -.9 2.2 -.9 -2.2 -2.2 -.9 2.2 -.9 Z" fill="#FFFFFF"/>';
+  if(st>=LAST) s+='<text x="42" y="37" style="font:800 8.5px var(--sans);font-style:normal" fill="#0A3A55">ULT</text>';
   return s+'</svg>';
 }
 function tankStatus(k,ev){
@@ -1593,11 +1811,11 @@ function tankStatus(k,ev){
     return "Your shark is lost in the abyss. Get "+SHARK.revive+" correct in a row to call it back.";
   }
   let t;
-  if(ev==="evolve") t=k.stage===LAST?"MAX LEVEL! Your shark evolved into Lv 100 Boss Mogger Sigma. Maximum aura.":"Your shark evolved into Lv "+st.lv+" "+st.name+"!";
+  if(ev==="evolve") t=k.stage===LAST?"MAX LEVEL! Your shark evolved into Lv "+st.lv+" "+st.name+". There’s nothing left to mog.":"Your shark evolved into Lv "+st.lv+" "+st.name+"!";
   else if(ev==="back") t="Your shark is back! Keep it fed this time.";
   else if(ev==="reset") t="Meet your new shark. Correct answers feed it.";
   else if(ev==="decay") t="Your shark got hungry while you were away.";
-  else if(k.full>=7) t=k.stage===LAST?"Boss Mogger Sigma is well fed and mogging.":"Well fed and happy.";
+  else if(k.full>=7) t=k.stage===LAST?st.name+" is well fed and maxed out.":k.stage>=BOSS?st.name+" is well fed and mogging.":"Well fed and happy.";
   else if(k.full>=4) t="Getting hungry. Correct answers feed it.";
   else t="Starving! If fullness hits zero, it swims into the abyss and your progress resets.";
   if(k.streak>=2) t+=" Streak: "+k.streak+" in a row.";
@@ -1609,11 +1827,11 @@ function renderTank(ev){
   if(tankKey!==key||ev==="abyss"||ev==="back"||ev==="reset"||ev==="evolve"){
     let inner;
     if(!k.gone){
-      const w=96+k.stage*8,top=Math.max(6,Math.round((150-w/2)/2)-10);
+      const w=sharkW(k.stage),top=Math.max(6,Math.round((150-w/2)/2)-10);
       const cls=ev==="back"?" rising":ev==="evolve"?" evolving":"";
       inner='<div class="swimmer'+cls+'" style="--sw:'+w+'px;top:'+top+'px"><div class="rise"><div class="flip"><div class="bob">'+sharkSvg(k.stage)+'</div></div></div></div>';
     }else{
-      const ls=k.lostStage||0,w=96+ls*8;
+      const ls=k.lostStage||0,w=sharkW(ls);
       inner=(ev==="abyss"?'<div class="sinker" style="--sw:'+w+'px;top:20px">'+sharkSvg(ls)+'</div>':'')+'<span class="abyss-label">the abyss</span>';
     }
     $tank.innerHTML='<div class="water'+(k.gone?" deep":"")+'">'+BUBBLES+inner+'<span class="pop" aria-hidden="true"></span></div>'+
@@ -1637,38 +1855,79 @@ function renderTank(ev){
 }
 const BUBBLES=[8,22,41,63,78,91].map((l,i)=>'<span class="bub" style="left:'+l+'%;animation-delay:'+(i*1.15).toFixed(2)+'s"></span>').join("");
 
-/* ---------- welcome bar ---------- */
-const $welcome=document.getElementById("welcome");
+/* ---------- account menu and welcome ---------- */
+const $acctbtn=document.getElementById("acctbtn"),$acctp=document.getElementById("acctpanel"),$hello=document.getElementById("hello");
+function syncText(){
+  const email=fb&&fb.user&&fb.user.email?fb.user.email:"";
+  return {
+    checking:"Checking for your saved progress…",
+    cloud:fb?"Progress saved to your account"+(email?" ("+email+")":"")+".":"Progress saved to your Claude account.",
+    signedout:"Progress saved in this browser only. Log in to save it to your account.",
+    local:"Progress saved in this browser only.",
+    readonly:"Progress saved in this browser only. Your access to this page can’t save to an account.",
+    denied:"Couldn’t save to your account, so progress is saving in this browser for now.",
+    offline:"Couldn’t reach your account, so progress is saving in this browser for now."
+  }[cloud.state]||"";
+}
+function displayName(){return store.name||profileName||"maxxer";}
 function renderWelcome(){
-  const syncText={checking:"Checking for your saved progress…",cloud:"Progress saved to your Claude account.",local:"Progress saved in this browser only. Sign in to Claude to save it to your account.",readonly:"Progress saved in this browser only. Your access to this page can’t save to an account."}[cloud.state];
-  if(editingName){
-    $welcome.innerHTML='<div class="wl-in"><label for="wl-input" class="wl-hi">What should we call you?</label><input id="wl-input" maxlength="30" autocomplete="nickname"><button class="wl-btn fill" data-wl="save">Save</button><button class="wl-btn" data-wl="cancel">Cancel</button></div>';
-    const inp=document.getElementById("wl-input");inp.value=store.name||profileName||"";inp.focus();inp.select();
-    return;
-  }
-  const name=store.name||profileName;
-  $welcome.innerHTML='<div class="wl-in"><span class="wl-hi">Welcome, <b class="wl-name"></b></span><button class="wl-btn" data-wl="edit">'+(store.name?"Change name":"Set your name")+'</button><p class="wl-sync"></p></div>';
-  $welcome.querySelector(".wl-name").textContent=name||"maxxer";
-  $welcome.querySelector(".wl-sync").textContent=syncText;
+  $acctbtn.querySelector(".acctname").textContent=store.name||profileName||"Set your name";
+  const hn=document.getElementById("helloName");if(hn) hn.textContent=displayName();
+  if(!$acctp.hidden){const s=$acctp.querySelector(".acsync");if(s) s.textContent=syncText();}
+}
+function renderAcct(){
+  let acct="";
+  if(fb) acct=fb.user?'<p class="acmeta">Signed in as <b></b></p><button type="button" class="btn ghost small full" data-ac="logout">Log out</button>'
+    :'<button type="button" class="btn small full" data-ac="login">Log in or sign up</button>';
+  $acctp.innerHTML='<div class="acbody"><label class="acl" for="acname">What should we call you?</label>'+
+    '<div class="acrow"><input id="acname" maxlength="30" autocomplete="nickname" placeholder="Your name"><button type="button" class="btn small" data-ac="save">Save</button></div>'+
+    '<p class="acsaved" role="status"></p>'+acct+'<p class="acsync"></p></div>';
+  document.getElementById("acname").value=store.name||"";
+  if(fb&&fb.user){const bb=$acctp.querySelector(".acmeta b");if(bb) bb.textContent=fb.user.email||"";}
+  $acctp.querySelector(".acsync").textContent=syncText();
+}
+function placePanel(btn,panel,maxW){
+  const r=btn.getBoundingClientRect(),w=Math.min(maxW,window.innerWidth-16);
+  panel.style.width=w+"px";panel.style.top=Math.round(r.bottom+6)+"px";
+  panel.style.left=Math.round(Math.max(8,Math.min(r.right-w,window.innerWidth-w-8)))+"px";
+}
+function setAcct(open,focusBtn){
+  $acctp.hidden=!open;$acctbtn.setAttribute("aria-expanded",String(open));
+  if(open){renderAcct();placePanel($acctbtn,$acctp,320);const i=document.getElementById("acname");if(i) i.focus();}
+  else if(focusBtn) $acctbtn.focus();
 }
 function saveName(){
-  const inp=document.getElementById("wl-input");
-  store.name=(inp?inp.value:"").trim().slice(0,30);
-  saveStore();editingName=false;renderWelcome();
-  const b=$welcome.querySelector('[data-wl="edit"]');if(b) b.focus();
+  const inp=document.getElementById("acname");if(!inp) return;
+  store.name=inp.value.trim().slice(0,30);saveStore();renderWelcome();
+  const m=$acctp.querySelector(".acsaved");if(m) m.textContent=store.name?"Saved. Hi, "+store.name+"!":"Name cleared.";
 }
-$welcome.addEventListener("click",function(e){
-  const b=e.target.closest("[data-wl]");if(!b) return;
-  const a=b.dataset.wl;
-  if(a==="edit"){editingName=true;renderWelcome();}
-  else if(a==="save") saveName();
-  else if(a==="cancel"){editingName=false;renderWelcome();const eb=$welcome.querySelector('[data-wl="edit"]');if(eb) eb.focus();}
+$acctbtn.addEventListener("click",function(e){e.stopPropagation();setAcct($acctp.hidden);});
+$acctp.addEventListener("click",function(e){
+  const b=e.target.closest("[data-ac]");if(!b) return;
+  const a=b.dataset.ac;
+  if(a==="save") saveName();
+  else if(a==="login"){setAcct(false,true);openAuth("login");}
+  else if(a==="logout"){setAcct(false,true);logOut();}
 });
-$welcome.addEventListener("keydown",function(e){
-  if(e.target.id!=="wl-input") return;
-  if(e.key==="Enter"){e.preventDefault();saveName();}
-  else if(e.key==="Escape"){editingName=false;renderWelcome();}
-});
+$acctp.addEventListener("keydown",function(e){if(e.target.id==="acname"&&e.key==="Enter"){e.preventDefault();saveName();}});
+document.addEventListener("click",function(e){if(!$acctp.hidden&&!e.target.closest("#acctpanel")&&!e.target.closest("#acctbtn")) setAcct(false);});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$acctp.hidden) setAcct(false,true);});
+window.addEventListener("resize",function(){if(!$acctp.hidden) placePanel($acctbtn,$acctp,320);});
+window.addEventListener("scroll",function(){if(!$acctp.hidden) placePanel($acctbtn,$acctp,320);},{passive:true});
+
+let helloT=null;
+function hideHello(){
+  if($hello.hidden) return;clearTimeout(helloT);
+  $hello.classList.add("out");setTimeout(()=>{$hello.hidden=true;$hello.classList.remove("out");},260);
+}
+function showHello(){
+  renderWelcome();$hello.hidden=false;
+  const b=document.getElementById("lockin");if(b) b.focus({preventScroll:true});
+  helloT=setTimeout(hideHello,5000);
+}
+document.getElementById("lockin").addEventListener("click",hideHello);
+$hello.addEventListener("click",function(e){if(e.target===$hello) hideHello();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!$hello.hidden) hideHello();});
 
 /* ---------- mock exams ---------- */
 const PLAN={alg:8,adv:8,data:3,geo:3},MOD_SECS=35*60,MOD_N=22;
@@ -1716,7 +1975,8 @@ function viewBreak(){
 function goPractice(){if(route()==="practice") render({scroll:true,focus:".qtext"}); else location.hash="#practice";}
 
 /* ---------- chalkboard ---------- */
-let boardOpen=false;const boardTool={c:"#F4F1E8",erase:false};
+let boardOpen=false,boardFS=false;const boardTool={c:"#F4F1E8",erase:false};
+const ERASER_PX=30;
 const CHALK=[["#F4F1E8","White"],["#FFE680","Yellow"],["#FF9CCB","Pink"],["#8FE3FF","Blue"]];
 function getStrokes(key){
   if(key==="lesson"){if(!lessonEx) return [];return lessonEx.board||(lessonEx.board=[]);}
@@ -1726,12 +1986,13 @@ function getStrokes(key){
 }
 function chalkHtml(key){
   const tools=CHALK.map(c=>'<button type="button" class="chalkc" data-action="chalk" data-t="color" data-c="'+c[0]+'" data-k="'+key+'" style="background:'+c[0]+'" aria-label="'+c[1]+' chalk" aria-pressed="'+(!boardTool.erase&&boardTool.c===c[0])+'"></button>').join("")+
-    '<button type="button" class="cbtn" data-action="chalk" data-t="erase" data-k="'+key+'" aria-pressed="'+boardTool.erase+'">Eraser</button>'+
+    '<button type="button" class="cbtn" data-action="chalk" data-t="erase" data-k="'+key+'" aria-pressed="'+boardTool.erase+'"><span class="ericon" aria-hidden="true"></span>Eraser</button>'+
     '<button type="button" class="cbtn" data-action="chalk" data-t="undo" data-k="'+key+'">Undo</button>'+
-    '<button type="button" class="cbtn" data-action="chalk" data-t="clear" data-k="'+key+'">Clear</button>';
+    '<button type="button" class="cbtn" data-action="chalk" data-t="clear" data-k="'+key+'">Clear</button>'+
+    '<button type="button" class="cbtn fsbtn" data-action="chalk" data-t="fs" data-k="'+key+'" aria-pressed="'+boardFS+'">'+(boardFS?"Exit full screen":"Full screen")+'</button>';
   return '<div class="chalkwrap"><button type="button" class="chalktog" data-action="board" aria-expanded="'+boardOpen+'" aria-controls="chalk-'+key+'"><span>'+(boardOpen?"Hide chalkboard":"Open chalkboard")+'</span><span class="caret" aria-hidden="true">▾</span></button>'+
-    '<div class="chalk" id="chalk-'+key+'"'+(boardOpen?'':' hidden')+'><div class="chalkbar" role="toolbar" aria-label="Chalkboard tools">'+tools+'</div>'+
-    '<canvas class="board" data-k="'+key+'" aria-label="Chalkboard. Draw with a mouse, finger, or stylus to work out the problem."></canvas></div></div>';
+    '<div class="chalk'+(boardFS?" fs":"")+(boardTool.erase?" erasing":"")+'" id="chalk-'+key+'"'+(boardOpen?'':' hidden')+'><div class="chalkbar" role="toolbar" aria-label="Chalkboard tools">'+tools+'</div>'+
+    '<div class="cwrap"><canvas class="board" data-k="'+key+'" aria-label="Chalkboard. Draw with a mouse, finger, or stylus to work out the problem."></canvas><div class="ering" aria-hidden="true" style="width:'+ERASER_PX+'px;height:'+ERASER_PX+'px"></div></div></div></div>';
 }
 function strokeStyle(ctx,st,W){
   ctx.globalCompositeOperation=st.e?"destination-out":"source-over";
@@ -1750,37 +2011,64 @@ function redrawBoard(cv){
   });
   ctx.globalCompositeOperation="source-over";
 }
+function boardHeight(cv,W){
+  const ch=cv.closest(".chalk");
+  if(ch&&ch.classList.contains("fs")) return Math.max(200,cv.parentElement.clientHeight);
+  if(cv.closest(".qgrid.on")&&window.innerWidth>=1000) return Math.max(320,Math.round(Math.min(W*0.9,window.innerHeight*0.72)));
+  return Math.max(240,Math.round(W*0.45));
+}
 function mountBoards(){
   $main.querySelectorAll("canvas.board").forEach(cv=>{
     const W=cv.clientWidth;if(!W) return;
-    if(cv._W!==W){
-      const H=Math.max(240,Math.round(W*0.45)),dpr=window.devicePixelRatio||1;
+    const H=boardHeight(cv,W);
+    if(cv._W!==W||cv._H!==H){
+      const dpr=window.devicePixelRatio||1;
       cv.style.height=H+"px";cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
-      const ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);cv._ctx=ctx;cv._W=W;
+      const ctx=cv.getContext("2d");ctx.setTransform(dpr,0,0,dpr,0,0);cv._ctx=ctx;cv._W=W;cv._H=H;
     }
     redrawBoard(cv);
     if(cv._bound) return;cv._bound=true;
     let cur=null;
-    const posOf=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left)/cv._W,(e.clientY-r.top)/cv._W];};
+    const ring=cv.parentElement.querySelector(".ering");
+    const posOf=e=>{const r=cv.getBoundingClientRect();return[(e.clientX-r.left),(e.clientY-r.top)];};
+    const showRing=e=>{
+      if(!ring) return;
+      if(!boardTool.erase){ring.classList.remove("show");return;}
+      const p=posOf(e);ring.style.transform="translate("+(p[0]-ERASER_PX/2)+"px,"+(p[1]-ERASER_PX/2)+"px)";ring.classList.add("show");
+    };
     cv.addEventListener("pointerdown",e=>{
       if(e.pointerType==="mouse"&&e.button!==0) return;e.preventDefault();
       try{cv.setPointerCapture(e.pointerId);}catch(_){}
-      const p=posOf(e);cur={c:boardTool.c,e:boardTool.erase,w:(boardTool.erase?24:3.2)/cv._W,p:[p]};
-      getStrokes(cv.dataset.k).push(cur);drawSeg(cv._ctx,cur,cv._W,p,p);
+      const q=posOf(e),p=[q[0]/cv._W,q[1]/cv._W];
+      cur={c:boardTool.c,e:boardTool.erase,w:(boardTool.erase?ERASER_PX:3.2)/cv._W,p:[p]};
+      getStrokes(cv.dataset.k).push(cur);drawSeg(cv._ctx,cur,cv._W,p,p);showRing(e);
     });
     cv.addEventListener("pointermove",e=>{
+      showRing(e);
       if(!cur) return;e.preventDefault();
-      const p=posOf(e),last=cur.p[cur.p.length-1];
+      const q=posOf(e),p=[q[0]/cv._W,q[1]/cv._W],last=cur.p[cur.p.length-1];
       if(Math.abs(p[0]-last[0])+Math.abs(p[1]-last[1])<0.002) return;
       cur.p.push(p);drawSeg(cv._ctx,cur,cv._W,last,p);
     });
     const end=()=>{cur=null;if(cv._ctx) cv._ctx.globalCompositeOperation="source-over";};
-    cv.addEventListener("pointerup",end);cv.addEventListener("pointercancel",end);cv.addEventListener("lostpointercapture",end);
+    cv.addEventListener("pointerup",e=>{end();if(e.pointerType!=="mouse"&&ring) ring.classList.remove("show");});
+    cv.addEventListener("pointercancel",end);cv.addEventListener("lostpointercapture",end);
+    cv.addEventListener("pointerleave",()=>{if(ring&&!cur) ring.classList.remove("show");});
   });
 }
 let boardResizeT=null;
 window.addEventListener("resize",function(){clearTimeout(boardResizeT);boardResizeT=setTimeout(mountBoards,150);});
+function setBoardFS(on){
+  boardFS=on;
+  $main.querySelectorAll(".chalk").forEach(c=>c.classList.toggle("fs",on));
+  $main.querySelectorAll('[data-t="fs"]').forEach(b=>{b.setAttribute("aria-pressed",String(on));b.textContent=on?"Exit full screen":"Full screen";});
+  document.documentElement.classList.toggle("noscroll",on);
+  mountBoards();
+  const b=$main.querySelector('[data-t="fs"]');if(b) b.focus();
+}
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&boardFS){e.preventDefault();setBoardFS(false);}});
 function chalkTool(d){
+  if(d.t==="fs"){setBoardFS(!boardFS);return;}
   if(d.t==="color"){boardTool.c=d.c;boardTool.erase=false;}
   else if(d.t==="erase"){boardTool.erase=!boardTool.erase;}
   else{
@@ -1790,6 +2078,8 @@ function chalkTool(d){
   }
   $main.querySelectorAll('[data-t="color"]').forEach(b=>b.setAttribute("aria-pressed",String(!boardTool.erase&&b.dataset.c===boardTool.c)));
   $main.querySelectorAll('[data-t="erase"]').forEach(b=>b.setAttribute("aria-pressed",String(boardTool.erase)));
+  $main.querySelectorAll(".chalk").forEach(c=>c.classList.toggle("erasing",boardTool.erase));
+  if(!boardTool.erase) $main.querySelectorAll(".ering").forEach(r=>r.classList.remove("show"));
 }
 
 /* ---------- lessons dropdown ---------- */
@@ -1893,8 +2183,10 @@ function act(a,d){
     case "board":
       boardOpen=!boardOpen;
       $main.querySelectorAll(".chalktog").forEach(b=>{b.setAttribute("aria-expanded",String(boardOpen));b.firstChild.textContent=boardOpen?"Hide chalkboard":"Open chalkboard";});
+      if(!boardOpen&&boardFS) setBoardFS(false);
       $main.querySelectorAll(".chalk").forEach(c=>{c.hidden=!boardOpen;});
-      if(boardOpen) mountBoards();
+      $main.querySelectorAll(".qgrid").forEach(g=>g.classList.toggle("on",boardOpen));
+      mountBoards();
       break;
     case "chalk":chalkTool(d);break;
     case "examfull":startFull();goPractice();break;
@@ -1928,7 +2220,7 @@ $main.addEventListener("input",function(e){
 document.addEventListener("keydown",function(e){
   if(!session||session.finished||route()!=="practice") return;
   if(e.metaKey||e.ctrlKey||e.altKey) return;
-  if(e.target&&e.target.closest&&e.target.closest("#welcome")) return;
+  if(e.target&&e.target.closest&&(e.target.closest("#acctpanel")||e.target.closest("#authModal")||e.target.closest(".chalk"))) return;
   const s=session,q=s.qs[s.i];
   const inField=e.target&&e.target.matches&&e.target.matches("input,textarea");
   if(inField){
@@ -1948,6 +2240,7 @@ buildDD();
 render();
 renderTank(startEv||"load");
 renderWelcome();
+showHello();
 initCloud();
 })();
 </script>
