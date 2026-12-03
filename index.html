@@ -114,6 +114,7 @@ button.tick:hover{background:var(--muted)}
 .tick.done{background:var(--ink);color:var(--paper)}
 .tick.ok{background:var(--good);border-color:var(--good);color:var(--paper)}
 .tick.no{background:var(--bad);border-color:var(--bad);color:var(--paper)}
+.tick.no{text-decoration:line-through;text-decoration-thickness:2px}
 .clock{font-weight:700;font-variant-numeric:tabular-nums;padding:3px 12px;border:2px solid var(--line);border-radius:6px;background:var(--card)}
 .clock.low{color:var(--bad);border-color:var(--bad)}
 .sheet{padding:24px 26px 22px}
@@ -634,7 +635,7 @@ html.lockin .content{padding-bottom:24px}
     </header>
     <section id="tank" class="tank" aria-label="Your shark"></section>
     <main id="main"></main>
-    <footer>Problems are original and written for this site, with new numbers every time. SATMAXXING isn’t affiliated with or endorsed by College Board. SAT is a registered trademark of College Board. Site version 2026.12.03.11</footer>
+    <footer>Problems are original and written for this site, with new numbers every time. SATMAXXING isn’t affiliated with or endorsed by College Board. SAT is a registered trademark of College Board. Site version 2026.12.03.13</footer>
   </div>
 </div>
 <nav class="tabbar" aria-label="Main">
@@ -1689,9 +1690,10 @@ function ticksHtml(s){
     let c="tick",inner=String(i+1),lab="Problem "+(i+1);
     if(i===s.i){c+=" cur";lab+=", current";}
     if(s.flags&&s.flags[i]){c+=" flag";lab+=", marked for review";}
-    if(!timed&&s.checked[i]){const ok=isCorrect(q,s.ans[i]);c+=ok?" ok":" no";inner=ok?"\u2713":"\u2715";lab+=ok?", correct":", incorrect";}
+    if(!timed&&s.checked[i]){const ok=isCorrect(q,s.ans[i]);c+=ok?" ok":" no";lab+=ok?", correct":", incorrect";}
+    if(!timed&&!s.checked[i]&&i!==s.i&&i<s.i) lab+=", skipped";
     if(timed&&!isBlank(s.ans[i])&&i!==s.i){c+=" done";lab+=", answered";}
-    return timed?'<button class="'+c+'" data-action="goto" data-i="'+i+'" aria-label="'+lab+'">'+inner+'</button>':'<span class="'+c+'" aria-label="'+lab+'">'+inner+'</span>';
+    return '<button type="button" class="'+c+'" data-action="goto" data-i="'+i+'" aria-label="'+lab+'">'+inner+'</button>';
   }).join("");
 }
 
@@ -1730,6 +1732,12 @@ function viewQuestion(){
   const blanks=s.ans.filter(isBlank).length;
   let warn="";
   const flaggedIdx=(s.flags||[]).map((f,i)=>f?i:-1).filter(i=>i>=0);
+  const skippedIdx=timed?[]:s.qs.map((x,i)=>s.checked[i]?-1:i).filter(i=>i>=0);
+  if(!timed&&s.confirm&&skippedIdx.length){
+    warn='<div class="warn" role="alert"><p>You skipped '+skippedIdx.length+' problem'+(skippedIdx.length===1?"":"s")+'. Go back to '+(skippedIdx.length===1?"it":"them")+':</p>'+
+      '<p style="margin-top:6px">'+skippedIdx.map(i=>'<button type="button" class="tick'+(s.flags&&s.flags[i]?" flag":"")+'" data-action="goto" data-i="'+i+'" aria-label="Go to problem '+(i+1)+'">'+(i+1)+'</button>').join(" ")+'</p>'+
+      '<div class="actions"><button class="btn" data-action="finishnow">See results anyway</button><button class="btn ghost" data-action="keep">Keep working</button></div></div>';
+  }
   if(timed&&s.confirm&&(blanks>0||flaggedIdx.length)){
     warn='<div class="warn" role="alert">'+(blanks?'<p>'+blanks+' problem'+(blanks===1?" is":"s are")+' still blank. Blank answers count as incorrect.</p>':'')+
       (flaggedIdx.length?'<p style="margin-top:6px">Marked for review: '+flaggedIdx.map(i=>'<button type="button" class="tick" data-action="goto" data-i="'+i+'" aria-label="Go to problem '+(i+1)+'">'+(i+1)+'</button>').join(" ")+'</p>':'')+
@@ -1738,8 +1746,8 @@ function viewQuestion(){
   let actions;
   if(!timed){
     actions='<div class="actions">'+
-      (checked?'<button class="btn" id="nextBtn" data-action="next">'+(last?"See results":"Next problem")+'</button>':'<button class="btn" id="checkBtn" data-action="check" '+(blank?"disabled":"")+'>Check answer</button>')+
-      (checked?'':hintButton(q,s))+'<span class="keys">'+(q.ch?"Press A to D to choose. ":"")+'Enter continues.</span>'+
+      (checked?'<button class="btn" id="nextBtn" data-action="next">'+(s.checked.every(Boolean)?"See results":"Next problem")+'</button>':'<button class="btn" id="checkBtn" data-action="check" '+(blank?"disabled":"")+'>Check answer</button>')+
+      (checked?'':hintButton(q,s)+'<button type="button" class="btn ghost" data-action="skip">Skip for now</button>')+'<span class="keys">'+(q.ch?"Press A to D to choose. ":"")+'Enter continues.</span>'+
       '<button class="btn ghost push" data-action="finish">End set</button></div>';
   }else{
     actions='<div class="actions">'+
@@ -2199,7 +2207,7 @@ function homeHero(){
   const goals=[10,20,30,50].map(v=>'<button data-action="goal" data-v="'+v+'" aria-pressed="'+(g===v)+'">'+v+'</button>').join("");
   return '<section class="home">'+
     '<div class="panel hgreet"><h1 class="hh">'+(name?"Hi, "+esc(name)+".":"Hi there.")+'</h1><p class="lede">'+line+'</p>'+
-    '<div class="hcta"><button class="btn big" data-action="plan">Start today’s plan</button><button class="btn ghost" data-action="quick">Quick 10</button><a class="btn ghost" href="#exams">Take a mock exam</a></div>'+
+    '<div class="hcta"><button class="btn big" data-action="plan">Start today’s plan</button><button class="btn ghost" data-action="quick">Random 10</button><a class="btn ghost" href="#exams">Take a mock exam</a></div>'+
     '<p class="note" style="margin:0">Today’s plan has '+p.list.length+' problems: '+parts.join(", ")+'.</p></div>'+
     '<div class="panel hgoal"><div class="goalrow">'+goalRing(c,g)+'<div><p class="gbig"><b>'+c+'</b> / '+g+'</p><p class="note" style="margin:0">answered today</p></div></div>'+
     '<dl class="facts2"><div><dt>Streak</dt><dd>'+st+' day'+(st===1?"":"s")+'</dd></div><div><dt>Due for review</dt><dd>'+due+'</dd></div><div><dt>Accuracy</dt><dd>'+(t.n?pct(t.c,t.n)+"%":"None yet")+'</dd></div></dl>'+
@@ -2873,10 +2881,21 @@ function doCheck(){
   const ev=record(q,isCorrect(q,s.ans[s.i]));
   render({focus:"#fb"});renderTank(ev);
 }
+function goTo(i){const s=session;s.i=i;s.qStart=Date.now();s.confirm=false;render({focus:".qtext",scroll:true});}
 function doNext(){
   const s=session;
-  if(s.i<s.qs.length-1){s.i++;s.qStart=Date.now();s.confirm=false;render({focus:".qtext",scroll:true});}
-  else if(s.mode==="practice"){finishSession();render({scroll:true});}
+  if(s.mode==="practice"){doNextPractice();return;}
+  if(s.i<s.qs.length-1){goTo(s.i+1);return;}
+}
+function doNextPractice(){
+  const s=session,n=s.qs.length;
+  for(let k=1;k<=n;k++){const j=(s.i+k)%n;if(!s.checked[j]){goTo(j);return;}}
+  finishSession();render({scroll:true});
+}
+function doSkip(){
+  const s=session,n=s.qs.length;
+  for(let k=1;k<n;k++){const j=(s.i+k)%n;if(!s.checked[j]){goTo(j);return;}}
+  toast("This is the only problem left. Answer it or end the set.");
 }
 function act(a,d){
   switch(a){
@@ -2897,7 +2916,8 @@ function act(a,d){
     case "check":doCheck();break;
     case "next":doNext();break;
     case "prev":if(session.i>0){session.i--;session.confirm=false;render({focus:".qtext",scroll:true});}break;
-    case "goto":session.i=+d.i;session.confirm=false;render({focus:".qtext",scroll:true});break;
+    case "goto":goTo(+d.i);break;
+    case "skip":doSkip();break;
     case "finish":{
       const s=session;
       if(s.mode==="timed"&&(s.ans.some(isBlank)||(s.flags||[]).some(Boolean))&&!s.confirm){s.confirm=true;render({focus:".warn .btn"});break;}
@@ -2927,7 +2947,7 @@ function act(a,d){
     case "plan":{const p=buildPlan();beginSession(p.list.map(inst),"practice",{title:"Today’s plan"});render({scroll:true,focus:".qtext"});break;}
     case "goal":store.prefs.goal=+d.v;saveStore();render({focus:'[data-action="goal"][data-v="'+d.v+'"]'});break;
     case "lockin":setLockin(!store.prefs.lockin);break;
-    case "quick":beginSession(shuffle(QUESTIONS).slice(0,10).map(inst),"practice",{title:"Quick 10"});render({scroll:true,focus:".qtext"});break;
+    case "quick":beginSession(shuffle(QUESTIONS).slice(0,10).map(inst),"practice",{title:"Random 10"});render({scroll:true,focus:".qtext"});break;
     case "module2":{
       const prev=session;
       beginSession(buildModule(prev.exam.hard?"hard":"easy",prev.exam.m1.qs.map(q=>q.id)),"timed",{exam:{type:"full",stage:2,m1:prev.exam.m1,hard:prev.exam.hard,away:prev.exam.away||0},title:"Full mock exam, module 2 of 2",total:MOD_SECS});
